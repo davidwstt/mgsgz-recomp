@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>web installer</title>
+  <meta name="description" content="Builds the Nintendo Switch package of a renut-ultimate port from your own copy of the game, in your browser.">
+  <link rel="icon" href="./icon.png">
+  <style>
+    /* mgsv-nx (2026-12-15): the page's look - black, Diamond Dogs red, warm gold (mgsgz-nx: kept from the TPP page) */
+    :root { color-scheme: dark; --bg: #07080b; --panel: rgba(18, 20, 26, .82); --inset: rgba(0, 0, 0, .45); --text: #f1f1f3;
+      --muted: #a3a7b3; --accent: #f2b23a; --red: #d0142c; --red2: #ff3b4f; --sky: #ff3b4f; --primary: #d0142c;
+      --good: #4fd17a; --bad: #ff5a5a; --line: rgba(255, 255, 255, .09); }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(55% 40% at 50% -5%, rgba(208, 20, 44, .38), transparent 70%),
+        radial-gradient(40% 35% at 100% 30%, rgba(242, 178, 58, .10), transparent 70%),
+        radial-gradient(45% 40% at 0% 70%, rgba(208, 20, 44, .12), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px), var(--bg); }
+    main { max-width: 880px; margin: 0 auto; padding: 34px 18px 48px; display: flex; flex-direction: column; gap: 18px; }
+    a { color: var(--red2); }
+
+    /* the header */
+    header { text-align: center; padding: 6px 0 10px; }
+    .lang { display: inline-flex; gap: 4px; margin: 0 0 22px; padding: 4px; background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line); border-radius: 999px; }
+    .lang button { margin: 0; background: transparent; color: var(--muted); border: 0; border-radius: 999px; padding: 5px 16px;
+      font-weight: 700; font-size: .88rem; cursor: pointer; transition: background .2s, color .2s; }
+    .lang button:hover { color: var(--text); }
+    .lang button.on { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(208, 20, 44, .45); }
+    .icon { display: block; width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 28px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 0 0 6px rgba(208, 20, 44, .12), 0 18px 50px rgba(208, 20, 44, .35), 0 10px 30px rgba(0, 0, 0, .6); }
+    .kicker { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .32em;
+      text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin: 0 0 14px;
+      overflow-wrap: anywhere; text-transform: uppercase; }
+    h1 span { color: var(--red2); }
+    h1 span[data-i18n] { color: var(--text); }
+    .lead { color: var(--muted); margin: 0 auto; max-width: 640px; font-size: 1.04rem; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; }
+    .chips span { padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; color: #fff;
+      background: rgba(255, 255, 255, .06); border: 1px solid var(--line); }
+    .chips span b { color: var(--accent); }
+    .version { display: inline-block; margin-top: 12px; padding: 3px 12px; border: 1px solid rgba(242, 178, 58, .6); border-radius: 999px;
+      color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .04em; background: rgba(242, 178, 58, .08); }
+
+    /* the cards */
+    section { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .35); backdrop-filter: blur(6px); }
+    section::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px;
+      background: linear-gradient(var(--red), transparent); }
+    #already { border: 1px solid rgba(242, 178, 58, .55) !important;
+      background: linear-gradient(135deg, rgba(242, 178, 58, .12), rgba(18, 20, 26, .85) 55%); }
+    #already::before { background: linear-gradient(var(--accent), transparent); }
+    h2 { display: flex; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: 800; margin: 0 0 12px; }
+    h2 .n { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 10px;
+      background: var(--red); color: #fff; font-size: .95rem; font-weight: 900; box-shadow: 0 6px 16px rgba(208, 20, 44, .4); }
+    h2 .n:empty { display: none; }
+
+    /* the buttons */
+    button, label.button { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .06); color: #fff;
+      border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; padding: .65em 1.15em; font: inherit; font-weight: 700;
+      cursor: pointer; margin: 0 8px 8px 0; transition: transform .12s, background .2s, border-color .2s, box-shadow .2s; }
+    button:hover:not(:disabled), label.button:hover { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .3);
+      transform: translateY(-1px); }
+    #update-only { background: linear-gradient(180deg, #f6c35a, #e09a1c); color: #1a1205; border-color: #f6c35a;
+      box-shadow: 0 8px 22px rgba(242, 178, 58, .3); }
+    button.primary { width: 100%; justify-content: center; font-size: 1.08rem; padding: .85em 1.2em; margin: 8px 0 4px; }
+    button.primary:not(:disabled) { background: linear-gradient(180deg, var(--red2), var(--red)); border-color: var(--red2);
+      box-shadow: 0 10px 26px rgba(208, 20, 44, .45); }
+    button.primary:not(:disabled):hover { box-shadow: 0 12px 32px rgba(208, 20, 44, .6); }
+    button:disabled { background: #15171d; border-color: #1d2028; color: #5b5f6b; cursor: default; box-shadow: none; }
+    input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+    /* the rest */
+    .chosen { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+    .detected { margin-top: 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      word-break: break-word; }
+    .detected.good { border-color: var(--good); color: var(--good); }
+    .detected.bad { border-color: var(--bad); color: var(--bad); }
+    .option { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 12px; color: var(--muted); }
+    .option input { margin-top: 5px; accent-color: var(--red); }
+    .coverage { flex-direction: column; gap: 4px; margin-left: 26px; }
+    .coverage label { display: flex; gap: 8px; align-items: flex-start; }
+    progress { width: 100%; height: 12px; margin-top: 12px; accent-color: var(--red2); }
+    #log { font: 13px/1.45 ui-monospace, Consolas, monospace; color: var(--muted); white-space: pre-wrap; max-height: 14em;
+      overflow: auto; margin-top: 10px; }
+    #log:not(:empty) { background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .error { color: var(--bad); }
+    ol, ul { margin: 0; padding-left: 22px; }
+    li { margin: 4px 0; }
+    li::marker { color: var(--accent); font-weight: 800; }
+    code { overflow-wrap: anywhere; background: rgba(0, 0, 0, .5); border: 1px solid var(--line); padding: 1px 6px;
+      border-radius: 6px; font-size: .88em; color: #ffd38a; }
+    .note { color: var(--muted); font-size: .93rem; margin: 10px 0 0; }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; padding-top: 8px; border-top: 1px solid var(--line); }
+    footer p { margin: 6px 0; }
+    .hits { position: fixed; right: 14px; bottom: 14px; z-index: 5; display: block; line-height: 0; border-radius: 6px;
+      overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); opacity: .92; }
+    .hits:hover { opacity: 1; }
+    @media (max-width: 560px) {
+      section { padding: 18px 16px; border-radius: 14px; }
+      button:not(.lang button), label.button { width: 100%; justify-content: center; margin-right: 0; }
+      .lang button { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="pt">Português (BR)</button></div>
+    <img class="icon" src="./icon.png" alt="" width="150" height="150" onerror="this.hidden = true">
+    <p class="kicker">Metal Gear Solid V · Ground Zeroes</p>
+    <h1><span data-game="package"></span> <span data-i18n="h1">web installer</span></h1>
+    <p class="lead" data-i18n="lead">Builds the <strong>Nintendo Switch</strong> package of <strong data-game="title"></strong> from your own
+      copy. Everything runs in <strong>this browser</strong>: nothing is uploaded.</p>
+    <!-- mgsgz-nx (2026-12-16): no FPS or resolution here until the console measures them (PENDENCIAS.md) -->
+    <div class="chips"><span>🧪 <b data-i18n="chip_alpha">Early alpha</b></span><span>💿 <b data-i18n="chip_disc">One disc</b></span><span>🔒 <b data-i18n="chip_local">100% in your browser</b></span></div>
+    <span class="version" id="version"></span>
+    <p data-i18n="by" style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
+  </header>
+  <!-- mgsv-nx (2026-12-15): the update alone, for players who already made a package (update_only.js) -->
+  <!-- mgsgz-nx: no older version yet, so the update box stays hidden (PENDENCIAS.md) -->
+  <section id="already" hidden>
+    <h2 data-i18n="already_h">Already installed an older version? Just update</h2>
+    <p class="note" data-i18n="already_p" style="margin-top:0;color:inherit">If you already made a package with this installer, you do <strong>not</strong>
+      need your discs again. Download only the new files (program, shaders and settings):</p>
+    <button class="button" id="update-only" type="button" data-i18n="already_btn">Download the update (mgsgz-nx-update.zip)</button>
+    <div class="chosen" id="update-only-status"></div>
+    <ol class="note" data-i18n="already_ol">
+      <li>Extract the zip to the <strong>root of the SD card</strong> and say yes to <strong>replace</strong> the files.</li>
+      <li><strong>Keep</strong> your <code>switch/mgsgz-nx/game_root</code> folder: the game files do not change.</li>
+      <li>Your graphics settings go back to the defaults (Balanced): change them again in the in-game Graphics menu.</li>
+    </ol>
+    <p class="note" data-i18n="already_first">First time? Skip this box and follow the steps below.</p>
+  </section>
+  <section>
+    <h2><span class="n">1</span><span data-i18n="s1_h">Choose your game</span></h2>
+    <!-- mgsgz-nx (2026-12-16): Ground Zeroes is one disc, with no install package and no DLC -->
+    <label class="button" for="iso" data-i18n="s1_one">Choose the disc image (.iso)</label>
+    <input id="iso" type="file" accept=".iso,.ISO">
+    <p class="note" data-i18n="s1_note">Select your Metal Gear Solid V: Ground Zeroes Xbox 360 <code>.iso</code> (one disc). The installer checks that it is the game (title ID <code>4B4E085C</code>) and that its <code>Default.xex</code> is the supported one. <span data-text="game"></span></p>
+    <div class="chosen" id="chosen">Nothing chosen yet.</div>
+    <div class="detected" id="detected" hidden></div>
+  </section>
+  <!-- blur-nx-installer (2026-11-18): the title update, for a port recompiled from one (game.json "update") -->
+  <section id="update-step" hidden>
+    <h2><span class="n"></span>Add <span data-update="title"></span></h2>
+    <label class="button" for="update">Choose the update package</label>
+    <label class="button" for="update-folder">Choose an extracted folder</label>
+    <input id="update" type="file">
+    <input id="update-folder" type="file" webkitdirectory>
+    <p class="note" data-text="update"></p>
+    <div class="chosen" id="update-chosen">Nothing chosen yet.</div>
+    <div class="detected" id="update-detected" hidden></div>
+  </section>
+  <section id="dlc-step">
+    <h2><span class="n">2</span><span data-i18n="s2_h">Add the DLC (optional)</span></h2>
+    <label class="button" for="dlc" data-i18n="s2_pk">Choose packages</label>
+    <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
+    <input id="dlc" type="file" multiple>
+    <input id="dlc-folder" type="file" webkitdirectory>
+    <p class="note" data-i18n="s2_note">Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
+    <div class="chosen" id="dlc-chosen">None.</div>
+    <div class="detected" id="dlc-detected" hidden></div>
+  </section>
+  <section>
+    <h2><span class="n">2</span><span data-i18n="s3_h">Create the package</span></h2>
+    <label class="option" id="compile-row"><input id="compile" type="checkbox" checked>
+      <span>Compile the shaders for the Switch here (recommended: the game starts and plays without compile stutters).
+        Unticked, the Switch compiles each one the first time the game draws with it.</span></label>
+    <!-- ssasr-nx-installer (2026-12-02): the coverage levels of the shader compile (manifest build.coverage; app.js) -->
+    <div class="option coverage" id="coverage-row" hidden>
+      <span>How many of the game's shader variants to compile: every one the console met in play, and the ones the
+        predictor expects from them. More takes longer here and more room on the SD card, and leaves fewer for the Switch
+        to compile in play.</span>
+      <div id="coverage-choices"></div>
+    </div>
+    <!-- 2026-11-23 (vivapinata-nx-installer's options): the re-encodes of game.json "movies" and "audio" -->
+    <p class="note" id="reencode-note" hidden>The re-encodes are lossy (smaller files, a little less quality) and optional:
+      untick either one to keep the game's original movies or sounds (packed losslessly, as every file is; the port plays
+      the originals as before).</p>
+    <label class="option" id="audio-row" hidden><input id="audio" type="checkbox" checked>
+      <span id="audio-text">Re-encode the music and voices to Opus (recommended). Needs a browser with an Opus encoder
+        (Chrome, Edge or Firefox); without one, or unticked, the original sounds are kept.</span></label>
+    <label class="option" id="movies-row" hidden><input id="movies" type="checkbox" checked>
+      <span id="movies-text">Re-encode the movies to H.265 (recommended: the Switch's video hardware plays them). Needs a
+        browser with an H.265 encoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original
+        movies are kept.</span></label>
+    <!-- 2026-11-26 (ilomilo-nx, the user: "give an option to exclude the trial video"): game.json "leave_out" -->
+    <label class="option" id="leave-out-row" hidden><input id="leave-out" type="checkbox" checked>
+      <span id="leave-out-text">Leave out the files this port never uses (recommended).</span></label>
+    <button id="create" class="primary" disabled>Create the zip</button>
+    <p class="note" data-i18n="s3_note">The Switch runtime and the game's shaders are downloaded and bundled with your game's own files into
+      the zip — everything stays in this browser, nothing is uploaded. The zip downloads as it is written.<br><strong>Before you start:</strong> about 10 GB free on the drive you save to; use Chrome or Edge on a computer (not a phone, not a private window); keep this tab open and in front, and the computer plugged in, until it says "Finished".</p>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <div id="log" role="log" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2><span class="n">3</span><span data-i18n="s4_h">Copy it to the Switch</span></h2>
+    <ol data-i18n="s4_ol">
+      <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
+        first: an unpacked archive left there is used instead of the packed one.</li>
+      <li>Extract the zip to the root of the SD card: it makes <code>switch/<span data-game="package"></span>/</code>.</li>
+      <li>In <strong>Sphaira</strong>, find the game, press X to open Options and choose <strong>Install Forwarder</strong>.
+        Make sure <strong>Address Space</strong> is set to <strong>39-bit</strong>, choose <strong>Create Forwarder</strong>,
+        then start the game from the Home Screen.</li>
+      <li>Launch with <strong>full RAM</strong>: use Title Takeover (hold <strong>R</strong> while opening any game, then launch Ground Zeroes from the Homebrew menu) or a forwarder — applet mode does not have enough memory.</li>
+    </ol>
+  </section>
+  <section id="help">
+    <h2 data-i18n="help_h">❓ Problems? / Common issues</h2>
+    <p data-i18n="help_p"><strong>Supported version:</strong> the Xbox 360 disc (PAL / NTSC-U) — its <code>Default.xex</code> must have the SHA-256 <code>623a7321…0cc983</code> (21,610,496 bytes). If yours is different, it's another version/dump and does not work here yet.</p>
+    <ul data-i18n="help_ul">
+      <li><strong>"different version / not supported":</strong> your dump is a different version/region. Copy the SHA-256 shown and send it to us.</li>
+      <li><strong>"not Ground Zeroes":</strong> the disc image is another game (The Phantom Pain has its own installer).</li>
+      <li><strong>Missing file / incomplete copy:</strong> use the <strong>complete</strong> <code>.iso</code>, not files copied out of it.</li>
+      <li><strong>Any other error:</strong> click <strong>Copy log</strong> and paste it into a GitHub issue.</li>
+    </ul>
+    <button id="copy-log" type="button" class="button" data-i18n="help_copy">📋 Copy log to report</button>
+    <a class="button" href="#REPO_A_DEFINIR" title="PENDENCIAS.md: the public repo is not decided" target="_blank" rel="noopener" data-i18n="help_issue">Open an issue on GitHub</a>
+  </section>
+  <footer>
+    <p data-i18n="foot1">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;text-decoration:none"><strong>Davidwstt</strong></a> on YouTube · fan project, non-profit, not affiliated with Konami.</p>
+    <p>Made with renut_nx_ultimate_installer (GPL-3.0), from kameo-nx-installer, rr6-nx-installer and
+      katamari-nx-installer. See NOTICES.md.</p>
+    <p data-text="footer"></p>
+  </footer>
+</main>
+<!-- mgsgz-nx (2026-12-16): the TPP page's visit counter (hits.sh) is left out until the page has an address (PENDENCIAS.md) -->
+<script type="module" src="./app.js"></script>
+<script type="module" src="./update_only.js"></script>
+<script type="module" src="./i18n.js"></script>
+</body>
+</html>

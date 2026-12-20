@@ -1,0 +1,26 @@
+{
+  "package": "mgsgz-nx",
+  "title": "Metal Gear Solid V: Ground Zeroes",
+  "title_id": "4B4E085C",
+  "nro": "mgsgz-nx.nro",
+  "shaders": false,
+  "dlc": false,
+  "vfs_index": false,
+  "needs": [
+    "default\\.xex",
+    "shaders/xbox360/FxShaders_x360\\.fsop",
+    "shaders/xbox360/GrModelShaders_x360\\.fsop",
+    "shaders/xbox360/GrSystemShaders_x360\\.fsop",
+    "shaders/xbox360/TppShaders_x360\\.fsop",
+    "data\\.qar"
+  ],
+  "skip": [
+    "\\$SystemUpdate/.*",
+    "\\$TitleUpdate/.*",
+    "nxeart",
+    "AvatarAssetPack(?:/.*)?"
+  ],
+  "texts": {
+    "intro": "Recompilador do Metal Gear Solid V: Ground Zeroes (Xbox 360) para o Nintendo Switch. Alpha inicial. Use a SUA propria copia do jogo."
+  }
+}
