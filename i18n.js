@@ -26,13 +26,11 @@ const PT = {
   s2_h: 'Adicione as DLCs (opcional)',
   s2_pk: 'Escolher pacotes',
   s2_fd: 'Escolher uma pasta de pacotes',
-  s2_note: 'Preenchido <strong>automaticamente</strong> se você escolheu as duas imagens de disco no passo 1. Ou adicione à mão ' +
-    'os 4 pacotes de instalação do DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>).',
   s3_h: 'Crie o pacote',
   s3_note: 'O programa do Switch e os shaders do jogo são baixados e juntados no zip com os arquivos do seu jogo — tudo fica ' +
     'neste navegador, nada é enviado. O zip vai sendo baixado enquanto é montado.<br><strong>Antes de começar:</strong> uns 10 GB livres ' +
     'no disco onde vai salvar; use o Chrome ou o Edge num computador (não no celular, nem em janela anônima); deixe esta aba aberta ' +
-    'e na frente, e o computador na tomada, até aparecer "Finished".',
+    'e na frente, e o computador na tomada, até aparecer "Finished" (alguns minutos).',
   s4_h: 'Copie para o Switch',
   s4_ol: '<li>Se você tem uma versão antiga e vai fazer o pacote completo, apague antes a pasta ' +
     '<code>switch/<span data-game="package"></span>/game_root</code>: um arquivo desempacotado que sobrar lá é usado no lugar ' +
@@ -49,7 +47,7 @@ const PT = {
     'funciona aqui.',
   help_ul: '<li><strong>"different version / not supported":</strong> seu dump é de outra versão/região. Copie o SHA-256 ' +
     'mostrado e mande pra gente.</li>' +
-    '<li><strong>"not Ground Zeroes":</strong> a imagem é de outro jogo (o The Phantom Pain tem o instalador dele).</li>' +
+    '<li><strong>"not Ground Zeroes":</strong> a imagem é de outro jogo (o <em>The Phantom Pain</em> tem <a href="https://davidwstt.github.io/mgsv-recomp/">o instalador dele</a>).</li>' +
     '<li><strong>Falta arquivo / cópia incompleta:</strong> use o <code>.iso</code> <strong>completo</strong>, não arquivos ' +
     'copiados de dentro dele.</li>' +
     '<li><strong>Qualquer outro erro:</strong> clique em <strong>Copiar log</strong> e cole numa issue do GitHub.</li>',

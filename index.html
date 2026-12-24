@@ -120,13 +120,12 @@
     <h1><span data-game="package"></span> <span data-i18n="h1">web installer</span></h1>
     <p class="lead" data-i18n="lead">Builds the <strong>Nintendo Switch</strong> package of <strong data-game="title"></strong> from your own
       copy. Everything runs in <strong>this browser</strong>: nothing is uploaded.</p>
-    <!-- mgsgz-nx (2026-12-16): no FPS or resolution here until the console measures them (PENDENCIAS.md) -->
-    <div class="chips"><span>🧪 <b data-i18n="chip_alpha">Early alpha</b></span><span>💿 <b data-i18n="chip_disc">One disc</b></span><span>🔒 <b data-i18n="chip_local">100% in your browser</b></span></div>
+    <div class="chips"><span>🖥️ 540p · 720p</span><span>🎚️ <b data-i18n="chip_menu">Graphics menu</b></span><span>🧪 <b data-i18n="chip_alpha">Early alpha</b></span><span>💿 <b data-i18n="chip_disc">One disc</b></span><span>🔒 <b data-i18n="chip_local">100% in your browser</b></span></div>
     <span class="version" id="version"></span>
     <p data-i18n="by" style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
   </header>
   <!-- mgsv-nx (2026-12-15): the update alone, for players who already made a package (update_only.js) -->
-  <!-- mgsgz-nx: no older version yet, so the update box stays hidden (PENDENCIAS.md) -->
+  <!-- mgsgz-nx: no older version yet, so the update box stays hidden -->
   <section id="already" hidden>
     <h2 data-i18n="already_h">Already installed an older version? Just update</h2>
     <p class="note" data-i18n="already_p" style="margin-top:0;color:inherit">If you already made a package with this installer, you do <strong>not</strong>
@@ -160,13 +159,12 @@
     <div class="chosen" id="update-chosen">Nothing chosen yet.</div>
     <div class="detected" id="update-detected" hidden></div>
   </section>
-  <section id="dlc-step">
+  <section id="dlc-step" hidden>
     <h2><span class="n">2</span><span data-i18n="s2_h">Add the DLC (optional)</span></h2>
     <label class="button" for="dlc" data-i18n="s2_pk">Choose packages</label>
     <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
     <input id="dlc" type="file" multiple>
     <input id="dlc-folder" type="file" webkitdirectory>
-    <p class="note" data-i18n="s2_note">Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
     <div class="chosen" id="dlc-chosen">None.</div>
     <div class="detected" id="dlc-detected" hidden></div>
   </section>
@@ -198,7 +196,7 @@
       <span id="leave-out-text">Leave out the files this port never uses (recommended).</span></label>
     <button id="create" class="primary" disabled>Create the zip</button>
     <p class="note" data-i18n="s3_note">The Switch runtime and the game's shaders are downloaded and bundled with your game's own files into
-      the zip — everything stays in this browser, nothing is uploaded. The zip downloads as it is written.<br><strong>Before you start:</strong> about 10 GB free on the drive you save to; use Chrome or Edge on a computer (not a phone, not a private window); keep this tab open and in front, and the computer plugged in, until it says "Finished".</p>
+      the zip — everything stays in this browser, nothing is uploaded. The zip downloads as it is written.<br><strong>Before you start:</strong> about 10 GB free on the drive you save to; use Chrome or Edge on a computer (not a phone, not a private window); keep this tab open and in front, and the computer plugged in, until it says "Finished" (a few minutes).</p>
     <progress id="bar" max="1" value="0" hidden></progress>
     <div id="log" role="log" aria-live="polite"></div>
   </section>
@@ -219,12 +217,12 @@
     <p data-i18n="help_p"><strong>Supported version:</strong> the Xbox 360 disc (PAL / NTSC-U) — its <code>Default.xex</code> must have the SHA-256 <code>623a7321…0cc983</code> (21,610,496 bytes). If yours is different, it's another version/dump and does not work here yet.</p>
     <ul data-i18n="help_ul">
       <li><strong>"different version / not supported":</strong> your dump is a different version/region. Copy the SHA-256 shown and send it to us.</li>
-      <li><strong>"not Ground Zeroes":</strong> the disc image is another game (The Phantom Pain has its own installer).</li>
+      <li><strong>"not Ground Zeroes":</strong> the disc image is another game (<em>The Phantom Pain</em> has <a href="https://davidwstt.github.io/mgsv-recomp/">its own installer</a>).</li>
       <li><strong>Missing file / incomplete copy:</strong> use the <strong>complete</strong> <code>.iso</code>, not files copied out of it.</li>
       <li><strong>Any other error:</strong> click <strong>Copy log</strong> and paste it into a GitHub issue.</li>
     </ul>
     <button id="copy-log" type="button" class="button" data-i18n="help_copy">📋 Copy log to report</button>
-    <a class="button" href="#REPO_A_DEFINIR" title="PENDENCIAS.md: the public repo is not decided" target="_blank" rel="noopener" data-i18n="help_issue">Open an issue on GitHub</a>
+    <a class="button" href="https://github.com/davidwstt/mgsgz-recomp/issues/new?template=log-report.md" target="_blank" rel="noopener" data-i18n="help_issue">Open an issue on GitHub</a>
   </section>
   <footer>
     <p data-i18n="foot1">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;text-decoration:none"><strong>Davidwstt</strong></a> on YouTube · fan project, non-profit, not affiliated with Konami.</p>
@@ -233,7 +231,12 @@
     <p data-text="footer"></p>
   </footer>
 </main>
-<!-- mgsgz-nx (2026-12-16): the TPP page's visit counter (hits.sh) is left out until the page has an address (PENDENCIAS.md) -->
+<!-- the visit counter (hits.sh, no account and no cookies), only on the published page -->
+<script>
+  if (location.hostname === 'davidwstt.github.io') document.body.insertAdjacentHTML('beforeend',
+    '<a class="hits" href="https://hits.sh/davidwstt.github.io/mgsgz-recomp/" target="_blank" rel="noopener" title="Visits / Visitas">' +
+    '<img src="https://hits.sh/davidwstt.github.io/mgsgz-recomp.svg?label=visitas&amp;color=d0142c&amp;labelColor=111111&amp;style=for-the-badge" alt="Visits" height="28"></a>');
+</script>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./update_only.js"></script>
 <script type="module" src="./i18n.js"></script>

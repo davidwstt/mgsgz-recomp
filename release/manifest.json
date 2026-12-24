@@ -1,0 +1,41 @@
+{
+ "version": "0.1",
+ "builds": [
+  {
+   "edition": "Xbox 360 disc (PAL / NTSC-U)",
+   "xex_sha256": "623a7321afbb37461118f9693fa1456cdd17fcdf0a8f6313fd533dcf1e0cc983",
+   "nro": [
+    "mgsgz-nx.nro.part00",
+    "mgsgz-nx.nro.part01"
+   ],
+   "nro_sha256": "448a318ad3641c3931582e508d81d4f97a45f40a38c1ab98c62b0e64744f743a",
+   "files": [
+    {
+     "path": "deko3d_glsl.bin",
+     "source": "deko3d_glsl.bin",
+     "sha256": "c1dbd47eaef6766327ae274d6df36ca4104a47b03324bc3a0d1ffd30912609ad"
+    },
+    {
+     "path": "deko3d_shaders.bin",
+     "source": "deko3d_shaders.bin",
+     "sha256": "8e8702f24c96ae8bc1022790e520eefa86170b1573f821ca023025a9d97fc386"
+    },
+    {
+     "path": "mgsgz.toml",
+     "source": "mgsgz.toml",
+     "sha256": "1c2705a9c57c9a006fd2876e91535fc7241db4fbc5b69b3aced353a53fb9a184"
+    }
+   ]
+  }
+ ],
+ "hints": [
+  {
+   "sha256": "8cc81ac91d64e4497f3608d61e752ad606ff9c7bb629f012752e98204b0b41ee",
+   "message": "That's The Phantom Pain (DVD2). It has its own installer: davidwstt.github.io/mgsv-recomp"
+  },
+  {
+   "sha256": "fade8a33f754a55f48e7c5705a2d10aeeb98b01a1e2f8a04dba3914d8fff2c49",
+   "message": "That's The Phantom Pain (DVD1). It has its own installer: davidwstt.github.io/mgsv-recomp"
+  }
+ ]
+}

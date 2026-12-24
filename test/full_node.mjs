@@ -92,7 +92,7 @@ const tools = {
   ...(flag('opus') ? { encodeOpus: encodeOpusFfmpeg } : {}),
 };
 const fetchRelease = async (name, hash) => {
-  const bytes = new Uint8Array(fs.readFileSync(path.join(root, 'release', name)));
+  const bytes = new Uint8Array(Buffer.concat([].concat(name).map((n) => fs.readFileSync(path.join(root, 'release', n)))));  // a file, or its parts
   const got = Buffer.from(await crypto.subtle.digest('SHA-256', bytes)).toString('hex');
   if (hash && got !== hash) throw new Error(`release/${name} is not the one the manifest names (${got})`);
   return bytes;

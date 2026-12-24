@@ -46,7 +46,8 @@ def main():
     if manifest.get('shader_common_sha256'):
         wanted.append(('shader_common.h', manifest['shader_common_sha256']))
     for build in manifest['builds']:
-        wanted.append((build['nro'], build['nro_sha256']))
+        nro = build['nro']  # one file, or its parts in order (mgsv-nx)
+        wanted.append((nro if isinstance(nro, str) else tuple(nro), build['nro_sha256']))
         if build.get('variants_sha256'):
             wanted.append(('variants.txt', build['variants_sha256']))
         if build.get('glsl_dict_sha256'):  # ssasr-nx-installer (2026-11-28): the shaders' zstd dictionary
@@ -59,7 +60,8 @@ def main():
     wanted = list(dict.fromkeys(wanted))
     bad = 0
     for name, sha in wanted:
-        data = read(name)
+        data = [read(n) for n in ((name,) if isinstance(name, str) else name)]
+        data = next((d for d in data if isinstance(d, Exception)), None) or b''.join(data)
         if isinstance(data, Exception):
             bad += 1
             print(f'BAD release/{name}: {data}')

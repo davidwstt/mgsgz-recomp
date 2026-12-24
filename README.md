@@ -8,8 +8,14 @@
 
 *A static recompilation of the Xbox 360 version, built from **your own** copy of the game.*
 
-<!-- DRAFT (2026-12-16): VERSION, the installer's address and the repo are to be filled in (PENDENCIAS.md) -->
-**Version: VERSAO_A_DEFINIR** · Installer: ENDERECO_A_DEFINIR
+[![Version](https://img.shields.io/badge/version-0.1-c8102e?style=for-the-badge)](#-install)
+[![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-e60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
+[![Status](https://img.shields.io/badge/status-alpha-f0a500?style=for-the-badge)](#-performance)
+[![License](https://img.shields.io/badge/license-GPL--3.0-2b6cb0?style=for-the-badge)](LICENSE)
+
+<a href="https://davidwstt.github.io/mgsgz-recomp/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20OPEN%20THE%20INSTALLER-111111?style=for-the-badge&labelColor=c8102e" alt="Open the installer" height="44"></a>
+&nbsp;
+<a href="https://www.youtube.com/@Davidwstt"><img src="https://img.shields.io/badge/YouTube-@Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube @Davidwstt" height="44"></a>
 
 **🇬🇧 English** · [🇧🇷 Português](#-português)
 
@@ -24,15 +30,27 @@
 
 **What you need:** a Switch that runs homebrew, an SD card with about 2 GB free, and your Ground Zeroes Xbox 360 disc as an `.iso` file (one disc).
 
-1. Open the **installer** on a PC.
+1. Open the **[installer](https://davidwstt.github.io/mgsgz-recomp/)** on a PC.
 2. **Choose your game:** pick the `.iso`. The installer checks that it is Ground Zeroes (title ID `4B4E085C`) and the supported version.
-3. Click **Create `mgsgz-nx.zip`** and wait: it downloads the program, makes the game's shaders from your own disc and packs them with your game.
+3. Click **Create `mgsgz-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
 4. **Extract the zip to the root of the SD card** (`sdmc:/`).
 5. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start Ground Zeroes from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.
 
+## 📊 Performance
+
+Measured on a real Nintendo Switch, handheld, 540p, inside Camp Omega:
+
+| | |
+|:--|:--:|
+| **In play** | 21–28 fps |
+| **Opening cutscene** | about 14 fps |
+
+The in‑game **Graphics** menu has presets and options for grass, bushes, shadows, small objects, effects and models.
+
 ## ⚠️ Known issues
 
-- Early alpha: performance is not measured on the console yet. Expect bugs, and please report them.
+- The opening cutscene is slow, and the frame rate drops where a lot is on screen.
+- It is an early alpha: expect other bugs, and please [report them](../../issues/new/choose).
 
 ## 🩺 Troubleshooting
 
@@ -45,7 +63,7 @@ The supported disc's `Default.xex` has the SHA‑256 `623a7321…0cc983` (21,610
 <details>
 <summary><b>“Not Ground Zeroes”</b></summary>
 
-The disc image is another game. *The Phantom Pain* has its own installer.
+The disc image is another game. *The Phantom Pain* has [its own installer](https://davidwstt.github.io/mgsv-recomp/).
 </details>
 
 <details>
@@ -94,20 +112,32 @@ Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
 
 **Você precisa de:** um Switch que roda homebrew, um cartão SD com uns 2 GB livres e o seu disco de Ground Zeroes de Xbox 360 como arquivo `.iso` (um disco só).
 
-1. Abra o **instalador** num PC.
+1. Abra o **[instalador](https://davidwstt.github.io/mgsgz-recomp/)** num PC.
 2. **Escolha o jogo:** selecione o `.iso`. O instalador confere se é o Ground Zeroes (title ID `4B4E085C`) e a versão suportada.
-3. Clique em **Criar `mgsgz-nx.zip`** e espere: ele baixa o programa, monta os shaders do jogo a partir do seu próprio disco e junta tudo com o seu jogo.
+3. Clique em **Criar `mgsgz-nx.zip`** e espere: ele baixa o programa e os shaders e junta com o seu jogo.
 4. **Extraia o zip na raiz do cartão SD** (`sdmc:/`).
 5. Abra com a **RAM cheia**: segure **R** ao abrir qualquer jogo (title takeover) e inicie o Ground Zeroes pelo menu Homebrew, ou instale um forwarder (Sphaira → *Install Forwarder*, Address Space **39‑bit**). O modo applet não tem memória suficiente.
 
+### 📊 Desempenho
+
+Medido num Nintendo Switch de verdade, no modo portátil, 540p, dentro do Camp Omega:
+
+| | |
+|:--|:--:|
+| **Jogando** | 21–28 fps |
+| **Cena de abertura** | cerca de 14 fps |
+
+O menu **Gráficos** do jogo tem modos prontos e opções de grama, arbustos, sombras, objetos pequenos, efeitos e modelos.
+
 ### ⚠️ Problemas conhecidos
 
-- Alpha inicial: o desempenho ainda não foi medido no console. Espere bugs e, por favor, relate.
+- A cena de abertura é lenta, e o fps cai onde há muita coisa na tela.
+- É um alpha inicial: espere outros erros e, por favor, [relate](../../issues/new/choose).
 
 ### 🩺 Problemas?
 
 - **"Versão diferente / não suportada":** o `Default.xex` suportado tem o SHA‑256 `623a7321…0cc983` (21.610.496 bytes). O instalador mostra o SHA‑256 do seu jogo: mande para a gente.
-- **"Não é o Ground Zeroes":** a imagem é de outro jogo. O *The Phantom Pain* tem o instalador dele.
+- **"Não é o Ground Zeroes":** a imagem é de outro jogo. O *The Phantom Pain* tem [o instalador dele](https://davidwstt.github.io/mgsv-recomp/).
 - **Falta arquivo / cópia incompleta:** use o `.iso` completo, não arquivos copiados de dentro dele.
 - **Qualquer outro erro:** clique em **📋 Copiar log para relatar** na página e cole numa Issue.
 
