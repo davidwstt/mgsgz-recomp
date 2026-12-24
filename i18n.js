@@ -9,7 +9,7 @@ const PT = {
   chip_local: '100% no seu navegador',
   lead: 'Monta o pacote do <strong>Nintendo Switch</strong> de <strong data-game="title"></strong> a partir da sua própria ' +
     'cópia. Tudo roda <strong>neste navegador</strong>: nada é enviado.',
-  by: 'Por <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;' +
+  by: 'Por <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#f0cb6a;font-weight:700;' +
     'text-decoration:none">▶ Davidwstt</a> no YouTube — se inscreva e ative o 🔔',
   already_h: 'Já instalou uma versão antiga? É só atualizar',
   already_p: 'Se você já criou um pacote com este instalador, <strong>não</strong> precisa dos discos de novo. Baixe só os ' +
@@ -53,7 +53,7 @@ const PT = {
     '<li><strong>Qualquer outro erro:</strong> clique em <strong>Copiar log</strong> e cole numa issue do GitHub.</li>',
   help_copy: '📋 Copiar log para relatar',
   help_issue: 'Abrir uma issue no GitHub',
-  foot1: 'Por <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;' +
+  foot1: 'Por <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#f0cb6a;' +
     'text-decoration:none"><strong>Davidwstt</strong></a> no YouTube · projeto de fã, sem fins lucrativos, não afiliado à Konami.',
 };
 

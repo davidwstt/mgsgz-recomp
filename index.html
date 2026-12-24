@@ -7,9 +7,9 @@
   <meta name="description" content="Builds the Nintendo Switch package of a renut-ultimate port from your own copy of the game, in your browser.">
   <link rel="icon" href="./icon.png">
   <style>
-    /* mgsv-nx (2026-12-15): the page's look - black, Diamond Dogs red, warm gold (mgsgz-nx: kept from the TPP page) */
+    /* mgsv-nx (2026-12-15): the page's look; mgsgz-nx (2026-12-24, the user): black and gold, as the icon */
     :root { color-scheme: dark; --bg: #07080b; --panel: rgba(18, 20, 26, .82); --inset: rgba(0, 0, 0, .45); --text: #f1f1f3;
-      --muted: #a3a7b3; --accent: #f2b23a; --red: #d0142c; --red2: #ff3b4f; --sky: #ff3b4f; --primary: #d0142c;
+      --muted: #a3a7b3; --accent: #e8c15a; --red: #c9992f; --red2: #f0cb6a; --sky: #f0cb6a; --primary: #c9992f; --ink: #171106;
       --good: #4fd17a; --bad: #ff5a5a; --line: rgba(255, 255, 255, .09); }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -18,9 +18,9 @@
       font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body::before { content: ""; position: fixed; inset: 0; z-index: -1;
       background:
-        radial-gradient(55% 40% at 50% -5%, rgba(208, 20, 44, .38), transparent 70%),
+        radial-gradient(55% 40% at 50% -5%, rgba(212, 168, 52, .38), transparent 70%),
         radial-gradient(40% 35% at 100% 30%, rgba(242, 178, 58, .10), transparent 70%),
-        radial-gradient(45% 40% at 0% 70%, rgba(208, 20, 44, .12), transparent 70%),
+        radial-gradient(45% 40% at 0% 70%, rgba(212, 168, 52, .12), transparent 70%),
         repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px), var(--bg); }
     main { max-width: 880px; margin: 0 auto; padding: 34px 18px 48px; display: flex; flex-direction: column; gap: 18px; }
     a { color: var(--red2); }
@@ -32,10 +32,10 @@
     .lang button { margin: 0; background: transparent; color: var(--muted); border: 0; border-radius: 999px; padding: 5px 16px;
       font-weight: 700; font-size: .88rem; cursor: pointer; transition: background .2s, color .2s; }
     .lang button:hover { color: var(--text); }
-    .lang button.on { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(208, 20, 44, .45); }
+    .lang button.on { background: var(--red2); color: var(--ink); box-shadow: 0 4px 14px rgba(212, 168, 52, .45); }
     .icon { display: block; width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 28px; object-fit: cover;
       border: 1px solid rgba(255, 255, 255, .14);
-      box-shadow: 0 0 0 6px rgba(208, 20, 44, .12), 0 18px 50px rgba(208, 20, 44, .35), 0 10px 30px rgba(0, 0, 0, .6); }
+      box-shadow: 0 0 0 6px rgba(212, 168, 52, .12), 0 18px 50px rgba(212, 168, 52, .35), 0 10px 30px rgba(0, 0, 0, .6); }
     .kicker { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .32em;
       text-transform: uppercase; }
     h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin: 0 0 14px;
@@ -60,7 +60,7 @@
     #already::before { background: linear-gradient(var(--accent), transparent); }
     h2 { display: flex; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: 800; margin: 0 0 12px; }
     h2 .n { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 10px;
-      background: var(--red); color: #fff; font-size: .95rem; font-weight: 900; box-shadow: 0 6px 16px rgba(208, 20, 44, .4); }
+      background: linear-gradient(180deg, var(--red2), var(--red)); color: var(--ink); font-size: .95rem; font-weight: 900; box-shadow: 0 6px 16px rgba(212, 168, 52, .4); }
     h2 .n:empty { display: none; }
 
     /* the buttons */
@@ -72,9 +72,9 @@
     #update-only { background: linear-gradient(180deg, #f6c35a, #e09a1c); color: #1a1205; border-color: #f6c35a;
       box-shadow: 0 8px 22px rgba(242, 178, 58, .3); }
     button.primary { width: 100%; justify-content: center; font-size: 1.08rem; padding: .85em 1.2em; margin: 8px 0 4px; }
-    button.primary:not(:disabled) { background: linear-gradient(180deg, var(--red2), var(--red)); border-color: var(--red2);
-      box-shadow: 0 10px 26px rgba(208, 20, 44, .45); }
-    button.primary:not(:disabled):hover { box-shadow: 0 12px 32px rgba(208, 20, 44, .6); }
+    button.primary:not(:disabled) { background: linear-gradient(180deg, var(--red2), var(--red)); border-color: var(--red2); color: var(--ink);
+      box-shadow: 0 10px 26px rgba(212, 168, 52, .45); }
+    button.primary:not(:disabled):hover { box-shadow: 0 12px 32px rgba(212, 168, 52, .6); }
     button:disabled { background: #15171d; border-color: #1d2028; color: #5b5f6b; cursor: default; box-shadow: none; }
     input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
@@ -122,7 +122,7 @@
       copy. Everything runs in <strong>this browser</strong>: nothing is uploaded.</p>
     <div class="chips"><span>🖥️ 540p · 720p</span><span>🎚️ <b data-i18n="chip_menu">Graphics menu</b></span><span>🧪 <b data-i18n="chip_alpha">Early alpha</b></span><span>💿 <b data-i18n="chip_disc">One disc</b></span><span>🔒 <b data-i18n="chip_local">100% in your browser</b></span></div>
     <span class="version" id="version"></span>
-    <p data-i18n="by" style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
+    <p data-i18n="by" style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#f0cb6a;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
   </header>
   <!-- mgsv-nx (2026-12-15): the update alone, for players who already made a package (update_only.js) -->
   <!-- mgsgz-nx: no older version yet, so the update box stays hidden -->
@@ -225,7 +225,7 @@
     <a class="button" href="https://github.com/davidwstt/mgsgz-recomp/issues/new?template=log-report.md" target="_blank" rel="noopener" data-i18n="help_issue">Open an issue on GitHub</a>
   </section>
   <footer>
-    <p data-i18n="foot1">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;text-decoration:none"><strong>Davidwstt</strong></a> on YouTube · fan project, non-profit, not affiliated with Konami.</p>
+    <p data-i18n="foot1">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#f0cb6a;text-decoration:none"><strong>Davidwstt</strong></a> on YouTube · fan project, non-profit, not affiliated with Konami.</p>
     <p>Made with renut_nx_ultimate_installer (GPL-3.0), from kameo-nx-installer, rr6-nx-installer and
       katamari-nx-installer. See NOTICES.md.</p>
     <p data-text="footer"></p>
@@ -235,7 +235,7 @@
 <script>
   if (location.hostname === 'davidwstt.github.io') document.body.insertAdjacentHTML('beforeend',
     '<a class="hits" href="https://hits.sh/davidwstt.github.io/mgsgz-recomp/" target="_blank" rel="noopener" title="Visits / Visitas">' +
-    '<img src="https://hits.sh/davidwstt.github.io/mgsgz-recomp.svg?label=visitas&amp;color=d0142c&amp;labelColor=111111&amp;style=for-the-badge" alt="Visits" height="28"></a>');
+    '<img src="https://hits.sh/davidwstt.github.io/mgsgz-recomp.svg?label=visitas&amp;color=c9992f&amp;labelColor=111111&amp;style=for-the-badge" alt="Visits" height="28"></a>');
 </script>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./update_only.js"></script>

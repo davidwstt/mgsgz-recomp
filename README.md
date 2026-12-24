@@ -8,12 +8,12 @@
 
 *A static recompilation of the Xbox 360 version, built from **your own** copy of the game.*
 
-[![Version](https://img.shields.io/badge/version-0.1-c8102e?style=for-the-badge)](#-install)
-[![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-e60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
+[![Version](https://img.shields.io/badge/version-0.1-c9992f?style=for-the-badge)](#-install)
+[![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-c9992f?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
 [![Status](https://img.shields.io/badge/status-alpha-f0a500?style=for-the-badge)](#-performance)
 [![License](https://img.shields.io/badge/license-GPL--3.0-2b6cb0?style=for-the-badge)](LICENSE)
 
-<a href="https://davidwstt.github.io/mgsgz-recomp/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20OPEN%20THE%20INSTALLER-111111?style=for-the-badge&labelColor=c8102e" alt="Open the installer" height="44"></a>
+<a href="https://davidwstt.github.io/mgsgz-recomp/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20OPEN%20THE%20INSTALLER-111111?style=for-the-badge&labelColor=c9992f" alt="Open the installer" height="44"></a>
 &nbsp;
 <a href="https://www.youtube.com/@Davidwstt"><img src="https://img.shields.io/badge/YouTube-@Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube @Davidwstt" height="44"></a>
 
