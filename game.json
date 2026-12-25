@@ -5,6 +5,8 @@
   "nro": "mgsgz-nx.nro",
   "shaders": false,
   "dlc": false,
+  "lsfg": true,
+  "slim": true,
   "vfs_index": false,
   "needs": [
     "default\\.xex",

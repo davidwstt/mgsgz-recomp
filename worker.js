@@ -130,6 +130,15 @@ self.onmessage = async ({ data }) => {
       startPack: (n) => tool('./pack_worker.js', n, (pool) => (bytes, codec) =>
         pool.run({ bytes, codec, level: CODECS[codec].level, block: CODECS[codec].block }, [bytes.buffer]).then((r) => r.bytes)),
       loadWmv3: async () => (await import('./wasm/wmv3.mjs')).default(quiet()),
+      loadLzx: () => createLzxModule(quiet()),
+      python: async (names) => {  // lib/slim.js: Pyodide with numpy and these py/ files
+        const { loadPyodide } = await import('./vendor/pyodide/pyodide.mjs');
+        const py = await loadPyodide({ indexURL: new URL('./vendor/pyodide/', import.meta.url).href });
+        await py.loadPackage('numpy', { messageCallback: () => {} });
+        py.FS.mkdirTree('/py');
+        for (const n of names) py.FS.writeFile('/py/' + n, await fetchBytes(`./py/${n}`));
+        return py;
+      },
       loadXma: async () => (await import('./wasm/xma.mjs')).default(quiet()),
       // ssasr-nx-installer (2026-11-28): zstd for the shaders' package (lib/zstd.js, wasm/src/zstd)
       loadZstd: async () => (await import('./wasm/zstd.mjs')).default(quiet()),
@@ -137,6 +146,7 @@ self.onmessage = async ({ data }) => {
     const report = await buildPackage({
       game, manifest, files: gameFiles(data.entries), dlc: gameFiles(data.dlc || []), update: gameFiles(data.update || []),
       fetchRelease, tools, sink,
+      lsfg: data.lsfg || [],  // LSFG's shader cache, made on the page (lib/lsfg.js)
       compile: data.compile !== false,
       options: data.options || {},
       events: {

@@ -1,5 +1,5 @@
 {
- "version": "0.1",
+ "version": "0.2",
  "builds": [
   {
    "edition": "Xbox 360 disc (PAL / NTSC-U)",
@@ -8,7 +8,7 @@
     "mgsgz-nx.nro.part00",
     "mgsgz-nx.nro.part01"
    ],
-   "nro_sha256": "448a318ad3641c3931582e508d81d4f97a45f40a38c1ab98c62b0e64744f743a",
+   "nro_sha256": "68268a8241535ad775d096b987e48d5d54f97a234a84dbc51c3ad061b67dea3a",
    "files": [
     {
      "path": "deko3d_glsl.bin",
@@ -18,12 +18,12 @@
     {
      "path": "deko3d_shaders.bin",
      "source": "deko3d_shaders.bin",
-     "sha256": "8e8702f24c96ae8bc1022790e520eefa86170b1573f821ca023025a9d97fc386"
+     "sha256": "c68d5bfdb80ca52641914e7ddeede8c0ddcf42531d64d38d3dc1a5d2df734d99"
     },
     {
      "path": "mgsgz.toml",
      "source": "mgsgz.toml",
-     "sha256": "1c2705a9c57c9a006fd2876e91535fc7241db4fbc5b69b3aced353a53fb9a184"
+     "sha256": "db98d9013b4b4ceb7ce6a7135eaf0e4339ef3b2e4f153956f444655d15ebeeaa"
     }
    ]
   }

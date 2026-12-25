@@ -17,7 +17,7 @@ const PT = {
   already_btn: 'Baixar a atualização (mgsgz-nx-update.zip)',
   already_ol: '<li>Extraia o zip na <strong>raiz do cartão SD</strong> e aceite <strong>substituir</strong> os arquivos.</li>' +
     '<li><strong>Mantenha</strong> a pasta <code>switch/mgsgz-nx/game_root</code>: os arquivos do jogo não mudam.</li>' +
-    '<li>As configurações gráficas voltam ao padrão (Equilibrado): ajuste de novo no menu Gráficos do jogo.</li>',
+    '<li>As configurações gráficas voltam ao padrão (Recomendado): ajuste de novo no menu Gráficos do jogo.</li>',
   already_first: 'Primeira vez? Pule este quadro e siga os passos abaixo.',
   s1_h: 'Escolha o seu jogo',
   s1_one: 'Escolher a imagem do disco (.iso)',
@@ -26,9 +26,19 @@ const PT = {
   s2_h: 'Adicione as DLCs (opcional)',
   s2_pk: 'Escolher pacotes',
   s2_fd: 'Escolher uma pasta de pacotes',
+  lsfg_h: 'Imagem mais lisa (opcional)',
+  lsfg_p: 'O jogo pode completar os buracos com quadros gerados, e a tela fica mais perto dos 30. Para isso você precisa da ' +
+    '<strong>sua própria cópia do Lossless Scaling</strong> (um programa pago da Steam). Não tem? Pule este passo: o jogo ' +
+    'funciona igual, só com os quadros reais.',
+  lsfg_ol: '<li>Na Steam, clique com o botão direito no <strong>Lossless Scaling</strong> → Propriedades → Betas e escolha ' +
+    '<strong>lsfg-vk</strong>. Espere baixar.</li>' +
+    '<li>Botão direito de novo → Gerenciar → Explorar arquivos locais. O arquivo <code>Lossless.dll</code> está lá.</li>' +
+    '<li>Escolha esse arquivo aqui. Ele fica no seu computador e não entra no zip.</li>',
+  lsfg_btn: 'Escolher o Lossless.dll',
+  lsfg_rm: 'Tirar',
   s3_h: 'Crie o pacote',
   s3_note: 'O programa do Switch e os shaders do jogo são baixados e juntados no zip com os arquivos do seu jogo — tudo fica ' +
-    'neste navegador, nada é enviado. O zip vai sendo baixado enquanto é montado.<br><strong>Antes de começar:</strong> uns 10 GB livres ' +
+    'neste navegador, nada é enviado. O zip vai sendo baixado enquanto é montado.<br><strong>Antes de começar:</strong> uns 3 GB livres ' +
     'no disco onde vai salvar; use o Chrome ou o Edge num computador (não no celular, nem em janela anônima); deixe esta aba aberta ' +
     'e na frente, e o computador na tomada, até aparecer "Finished" (alguns minutos).',
   s4_h: 'Copie para o Switch',
@@ -41,6 +51,12 @@ const PT = {
     'abra o jogo pela tela inicial.</li>' +
     '<li>Abra com a <strong>RAM cheia</strong>: use o Title Takeover (segure <strong>R</strong> ao abrir qualquer jogo e inicie ' +
     'o Ground Zeroes pelo menu Homebrew) ou um forwarder — o modo applet não tem memória suficiente.</li>',
+  menu_h: 'Abra o menu dentro do jogo (gráficos / debug)',
+  menu_p: 'Com o jogo aberto, aperte <strong>estes seis botões ao mesmo tempo</strong> e solte:',
+  menu_ol: '<li><code>L</code> e <code>R</code> trocam de aba. As opções de imagem ficam em <strong>Gráficos</strong>.</li>' +
+    '<li>Para cima e para baixo escolhem a linha. Esquerda e direita mudam a opção.</li>' +
+    '<li><code>+</code> fecha o menu e salva.</li>',
+  menu_tip: 'Não abriu? Segure <code>L</code> e <code>R</code> primeiro e depois aperte os outros quatro com o polegar deitado em cima deles.',
   help_h: '❓ Problemas? / Erros comuns',
   help_p: '<strong>Versão que funciona:</strong> o disco de Xbox 360 (PAL / NTSC-U) — o <code>Default.xex</code> precisa ' +
     'ter o SHA-256 <code>623a7321…0cc983</code> (21.610.496 bytes). Se o seu for diferente, é outra versão/dump e ainda não ' +
@@ -72,8 +88,9 @@ async function setLang(lang) {
   const g = await game;
   for (const el of document.querySelectorAll('[data-game]')) if (g[el.dataset.game]) el.textContent = g[el.dataset.game];
   // the texts app.js writes, only while they are still the first ones (a choice made stays as app.js wrote it)
-  const pairs = [['Nothing chosen yet.', 'Nada escolhido ainda.'], ['None.', 'Nenhum.']];
-  for (const id of ['chosen', 'dlc-chosen', 'update-chosen']) {
+  const pairs = [['Nothing chosen yet.', 'Nada escolhido ainda.'], ['None.', 'Nenhum.'],
+    ['Not added. The game works without it.', 'Não adicionado. O jogo funciona sem ele.']];
+  for (const id of ['chosen', 'dlc-chosen', 'update-chosen', 'lsfg-state']) {
     const el = document.getElementById(id);
     for (const [en, pt] of pairs) {
       if (el && (el.textContent === en || el.textContent === pt)) el.textContent = lang === 'pt' ? pt : en;

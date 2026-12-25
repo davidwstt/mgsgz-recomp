@@ -8,7 +8,7 @@
 
 *A static recompilation of the Xbox 360 version, built from **your own** copy of the game.*
 
-[![Version](https://img.shields.io/badge/version-0.1-c9992f?style=for-the-badge)](#-install)
+[![Version](https://img.shields.io/badge/version-0.2-c9992f?style=for-the-badge)](#-install)
 [![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-c9992f?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
 [![Status](https://img.shields.io/badge/status-alpha-f0a500?style=for-the-badge)](#-performance)
 [![License](https://img.shields.io/badge/license-GPL--3.0-2b6cb0?style=for-the-badge)](LICENSE)
@@ -28,28 +28,34 @@
 
 ## 🎮 Install
 
-**What you need:** a Switch that runs homebrew, an SD card with about 2 GB free, and your Ground Zeroes Xbox 360 disc as an `.iso` file (one disc).
+**What you need:** a Switch that runs homebrew, an SD card with about 3 GB free, and your Ground Zeroes Xbox 360 disc as an `.iso` file (one disc).
 
 1. Open the **[installer](https://davidwstt.github.io/mgsgz-recomp/)** on a PC.
 2. **Choose your game:** pick the `.iso`. The installer checks that it is Ground Zeroes (title ID `4B4E085C`) and the supported version.
-3. Click **Create `mgsgz-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
-4. **Extract the zip to the root of the SD card** (`sdmc:/`).
-5. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start Ground Zeroes from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.
+3. *(Optional)* **Smoother picture:** pick `Lossless.dll` from your own copy of [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam, `lsfg-vk` beta). The page makes the frame generation files from it. Without it the game works the same, with only its real frames.
+4. Click **Create `mgsgz-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
+5. **Extract the zip to the root of the SD card** (`sdmc:/`).
+6. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start Ground Zeroes from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.
+
+## 🛠️ Open the menu in the game (graphics / debug)
+
+With the game running, press **A + B + X + Y + L + R at the same time**, then let go. `L` / `R` change the tab, the D‑pad chooses and changes an option, `+` closes the menu and saves.
 
 ## 📊 Performance
 
-Measured on a real Nintendo Switch, handheld, 540p, inside Camp Omega:
+Measured on a real Nintendo Switch, handheld, inside Camp Omega (real frames, without frame generation):
 
 | | |
 |:--|:--:|
 | **In play** | 21–28 fps |
 | **Opening cutscene** | about 14 fps |
 
-The in‑game **Graphics** menu has presets and options for grass, bushes, shadows, small objects, effects and models.
+The in‑game **Graphics** menu has presets (the default is *Recommended*) and options for grass, bushes, shadows, small objects, effects and models.
 
 ## ⚠️ Known issues
 
 - The opening cutscene is slow, and the frame rate drops where a lot is on screen.
+- Generated frames can look slightly bent or doubled in fast turns. Turn them off in Graphics → *Frame generation*.
 - It is an early alpha: expect other bugs, and please [report them](../../issues/new/choose).
 
 ## 🩺 Troubleshooting
@@ -110,28 +116,34 @@ Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
 
 ### 🎮 Como instalar
 
-**Você precisa de:** um Switch que roda homebrew, um cartão SD com uns 2 GB livres e o seu disco de Ground Zeroes de Xbox 360 como arquivo `.iso` (um disco só).
+**Você precisa de:** um Switch que roda homebrew, um cartão SD com uns 3 GB livres e o seu disco de Ground Zeroes de Xbox 360 como arquivo `.iso` (um disco só).
 
 1. Abra o **[instalador](https://davidwstt.github.io/mgsgz-recomp/)** num PC.
 2. **Escolha o jogo:** selecione o `.iso`. O instalador confere se é o Ground Zeroes (title ID `4B4E085C`) e a versão suportada.
-3. Clique em **Criar `mgsgz-nx.zip`** e espere: ele baixa o programa e os shaders e junta com o seu jogo.
-4. **Extraia o zip na raiz do cartão SD** (`sdmc:/`).
-5. Abra com a **RAM cheia**: segure **R** ao abrir qualquer jogo (title takeover) e inicie o Ground Zeroes pelo menu Homebrew, ou instale um forwarder (Sphaira → *Install Forwarder*, Address Space **39‑bit**). O modo applet não tem memória suficiente.
+3. *(Opcional)* **Imagem mais lisa:** escolha o `Lossless.dll` da sua própria cópia do [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam, beta `lsfg-vk`). A página faz os arquivos do gerador de quadros a partir dele. Sem ele o jogo funciona igual, só com os quadros reais.
+4. Clique em **Criar `mgsgz-nx.zip`** e espere: ele baixa o programa e os shaders e junta com o seu jogo.
+5. **Extraia o zip na raiz do cartão SD** (`sdmc:/`).
+6. Abra com a **RAM cheia**: segure **R** ao abrir qualquer jogo (title takeover) e inicie o Ground Zeroes pelo menu Homebrew, ou instale um forwarder (Sphaira → *Install Forwarder*, Address Space **39‑bit**). O modo applet não tem memória suficiente.
+
+### 🛠️ Abra o menu dentro do jogo (gráficos / debug)
+
+Com o jogo aberto, aperte **A + B + X + Y + L + R ao mesmo tempo** e solte. `L` / `R` trocam de aba, o direcional escolhe e muda a opção, `+` fecha o menu e salva.
 
 ### 📊 Desempenho
 
-Medido num Nintendo Switch de verdade, no modo portátil, 540p, dentro do Camp Omega:
+Medido num Nintendo Switch de verdade, no modo portátil, dentro do Camp Omega (quadros reais, sem o gerador):
 
 | | |
 |:--|:--:|
 | **Jogando** | 21–28 fps |
 | **Cena de abertura** | cerca de 14 fps |
 
-O menu **Gráficos** do jogo tem modos prontos e opções de grama, arbustos, sombras, objetos pequenos, efeitos e modelos.
+O menu **Gráficos** do jogo tem modos prontos (o padrão é o *Recomendado*) e opções de grama, arbustos, sombras, objetos pequenos, efeitos e modelos.
 
 ### ⚠️ Problemas conhecidos
 
 - A cena de abertura é lenta, e o fps cai onde há muita coisa na tela.
+- Os quadros gerados podem aparecer levemente tortos ou dobrados em giros rápidos. Dá para desligar em Gráficos → *Gerar quadros*.
 - É um alpha inicial: espere outros erros e, por favor, [relate](../../issues/new/choose).
 
 ### 🩺 Problemas?

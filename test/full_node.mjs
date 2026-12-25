@@ -87,6 +87,16 @@ const tools = {
   startPack: (n) => tool('pack_worker_node.mjs', n, (pool) => (bytes, codec) =>
     pool.run({ bytes, codec, level: CODECS[codec].level, block: CODECS[codec].block }, [bytes.buffer]).then((r) => r.bytes)),
   loadWmv3: async () => (await imp('wmv3.mjs'))(quiet()),
+  loadLzx: async () => (await imp('lzx.mjs'))(quiet()),
+  python: async (names) => {
+    const dir = path.join(root, 'vendor', 'pyodide');
+    const { loadPyodide } = await import(pathToFileURL(path.join(dir, 'pyodide.mjs')).href);
+    const py = await loadPyodide({ indexURL: dir });
+    await py.loadPackage('numpy', { messageCallback: () => {} });
+    py.FS.mkdirTree('/py');
+    for (const n of names) py.FS.writeFile('/py/' + n, fs.readFileSync(path.join(root, 'py', n)));
+    return py;
+  },
   loadXma: async () => (await imp('xma.mjs'))(quiet()),
   loadZstd: async () => (await imp('zstd.mjs'))(quiet()),  // ssasr-nx-installer: the shaders' package (lib/zstd.js)
   ...(flag('opus') ? { encodeOpus: encodeOpusFfmpeg } : {}),
