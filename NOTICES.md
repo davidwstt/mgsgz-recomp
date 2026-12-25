@@ -34,5 +34,5 @@ built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-we
 (Emscripten 6.0.11). `wasm/zxc.*`, `wasm/xma.*` and `wasm/wmv3.*` are vivapinata-nx-installer's, built by
 `wasm/src/zxc/build.sh`, `wasm/src/xma/build.sh` and `wasm/src/wmv3/build.sh` (Emscripten).
 
-The licenses of the software in the NRO are listed in the port's repository, with its source code. The names in
+The software in the NRO comes from the projects named in the README's credits. The names in
 `icon.png` are Konami's.

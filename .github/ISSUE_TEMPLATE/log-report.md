@@ -15,7 +15,7 @@ labels: ["log"]
 (PC / Nintendo Switch / Ryujinx)
 
 **Versão do projeto:**
-(ex.: v0.1 — está no README / na release)
+(ex.: v0.2 — está no README / na release)
 
 **Log**
 Antes de colar, **tire dados pessoais** (caminhos com o seu nome de usuário, IP do console, etc.).

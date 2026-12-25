@@ -20,7 +20,7 @@ imediatamente.**
 
 ## Estado (alpha inicial)
 
-- Abre e joga no Switch: 21 a 28 fps dentro do Camp Omega (portátil, 540p). A cena
+- Abre e joga no Switch: 21 a 28 fps dentro do Camp Omega (portátil). A cena
   de abertura é lenta (cerca de 14 fps). Espere outros erros.
 - Mandar **logs** (pelo modelo de Issue) é o que mais acelera os consertos.
 
